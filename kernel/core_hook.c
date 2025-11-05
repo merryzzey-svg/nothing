@@ -48,9 +48,8 @@
 
 bool ksu_module_mounted = false;
 
-#ifdef CONFIG_COMPAT
+// removed if(n)def check for CONFIG_COMPAT so that ksu_is_compat is declared anyway - issue #530 - micfogas
 bool ksu_is_compat __read_mostly = false;
-#endif
 
 #ifndef DEVPTS_SUPER_MAGIC
 #define DEVPTS_SUPER_MAGIC    0x1cd1
@@ -682,7 +681,6 @@ static int ksu_bprm_check_handler_pre(struct kprobe *p, struct pt_regs *regs)
         && !memcmp(bprm->buf, "\x7f\x45\x4c\x46", 4)) {
         if (bprm->buf[4] == 0x01)
             ksu_is_compat = true;
-
         pr_info("%s: %s ELF magic found! ksu_is_compat: %d \n", __func__, filename, ksu_is_compat);
         compat_check_done = true;
     }
